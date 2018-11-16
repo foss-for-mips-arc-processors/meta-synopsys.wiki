@@ -38,3 +38,5 @@ Freeing unused kernel memory: 23176K
 This architecture does not have kernel memory protection.
 [!!!!!!] Failed to mount API filesystems, freezing.
 ```
+
+To enable support of `cgroups` in the kernel fire-up kernel configuration utility `bitbake virtual/kernel -c menuconfig` and select at least `CONFIG_CGROUPS`.
