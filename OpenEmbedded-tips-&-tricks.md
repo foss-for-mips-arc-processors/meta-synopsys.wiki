@@ -47,3 +47,5 @@ Normally in case of embedded systems we prefer to build all binaries for our tin
 But sometimes we may want to have a toolchain installed on the target so we may build at least simple applications right there without host invocation. This toolchain sometimes referenced as "native" toolchain because it produces binaries for the same machine where it is being run.
 
 To get that "native" toolchain built by OE and installed on the target just add `EXTRA_IMAGE_FEATURES += "dev-pkgs tools-sdk"` to your `conf/local.conf`. Note though that in default `conf/local.conf` there's already `EXTRA_IMAGE_FEATURES ?= "debug-tweaks"` and if it gets defined above by the user then `debug-tweaks` will be effectively omitted from `IMAGE_FEATURES` and among other things `root` password will be required for loggin in.. but since [most probably] `root` password was never set the user won't be able to login at all into the target.
+
+Or even better build `build-appliance-image` - an image containing entire build-system (i.e. it might rebuild itself right on target).
